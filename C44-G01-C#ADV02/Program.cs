@@ -33,5 +33,27 @@
             Console.WriteLine();
         }
         #endregion
+        #region Problem 2: Check if array is palindrome
+        static void Solution2()
+        {
+            Console.WriteLine("Problem 2: Check if array is palindrome");
+
+            // Sample input
+            int[] arr = { 1, 3, 2, 3, 1 };
+            bool isPalindrome = true;
+
+            for (int i = 0; i < arr.Length / 2; i++)
+            {
+                if (arr[i] != arr[arr.Length - 1 - i])
+                {
+                    isPalindrome = false;
+                    break;
+                }
+            }
+
+            Console.WriteLine(isPalindrome ? "YES" : "NO");
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
