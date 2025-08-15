@@ -272,5 +272,42 @@ namespace C44_G01_C_ADV02
             return freq;
         }
         #endregion
+        #region Problem 10: Find contiguous sublist with target sum
+        static void Solution10()
+        {
+            Console.WriteLine("Problem 10: Find contiguous sublist with target sum");
+
+            // Sample input
+            ArrayList list = new ArrayList() { 1, 2, 3, 7, 5 };
+            int target = 12;
+
+            for (int i = 0; i < list.Count; i++)
+            {
+                int sum = 0;
+                for (int j = i; j < list.Count; j++)
+                {
+                    sum += (int)list[j];
+                    if (sum == target)
+                    {
+                        ArrayList sublist = new ArrayList();
+                        for (int k = i; k <= j; k++)
+                        {
+                            sublist.Add(list[k]);
+                        }
+                        Console.WriteLine("Sublist found: [" + string.Join(", ", sublist.ToArray()) + "]");
+                        Console.WriteLine();
+                        return;
+                    }
+                    else if (sum > target)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            Console.WriteLine("No sublist found with the target sum");
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
