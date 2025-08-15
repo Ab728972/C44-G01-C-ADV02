@@ -1,4 +1,6 @@
-﻿namespace C44_G01_C_ADV02
+﻿using System.Collections;
+
+namespace C44_G01_C_ADV02
 {
     internal class Program
     {
@@ -135,6 +137,28 @@
 
             Console.WriteLine("Original array: " + string.Join(", ", arr));
             Console.WriteLine("Array without duplicates: " + string.Join(", ", distinctArr));
+            Console.WriteLine();
+        }
+        #endregion
+        #region Problem 6: Remove odd numbers from ArrayList
+        static void Solution6()
+        {
+            Console.WriteLine("Problem 6: Remove odd numbers from ArrayList");
+
+            // Sample input
+            ArrayList list = new ArrayList() { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+            Console.WriteLine("Original list: " + string.Join(", ", list.ToArray()));
+
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                if ((int)list[i] % 2 != 0)
+                {
+                    list.RemoveAt(i);
+                }
+            }
+
+            Console.WriteLine("List without odd numbers: " + string.Join(", ", list.ToArray()));
             Console.WriteLine();
         }
         #endregion
