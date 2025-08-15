@@ -16,5 +16,22 @@
             Solution10();
             Solution11();
         }
+        #region Problem 1: Count numbers greater than X in array
+        static void Solution1()
+        {
+            Console.WriteLine("Problem 1: Count numbers greater than X in array");
+
+            
+            int[] arr = { 11, 5, 3 };
+            int[] queries = { 1, 5, 13 };
+
+            foreach (int x in queries)
+            {
+                int count = arr.Count(num => num > x);
+                Console.WriteLine(count);
+            }
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
