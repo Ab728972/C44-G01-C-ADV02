@@ -309,5 +309,39 @@ namespace C44_G01_C_ADV02
             Console.WriteLine();
         }
         #endregion
+        #region Problem 11: Reverse first K elements of queue
+        static void Solution11()
+        {
+            Console.WriteLine("Problem 11: Reverse first K elements of queue");
+
+            // Sample input
+            Queue<int> queue = new Queue<int>();
+            for (int i = 1; i <= 5; i++) queue.Enqueue(i);
+            int k = 3;
+
+            Console.WriteLine("Original queue: " + string.Join(", ", queue));
+
+            Stack<int> stack = new Stack<int>();
+            for (int i = 0; i < k; i++)
+            {
+                stack.Push(queue.Dequeue());
+            }
+
+            Queue<int> tempQueue = new Queue<int>();
+            while (stack.Count > 0)
+            {
+                tempQueue.Enqueue(stack.Pop());
+            }
+
+            while (queue.Count > 0)
+            {
+                tempQueue.Enqueue(queue.Dequeue());
+            }
+
+            queue = tempQueue;
+            Console.WriteLine("Modified queue: " + string.Join(", ", queue));
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
