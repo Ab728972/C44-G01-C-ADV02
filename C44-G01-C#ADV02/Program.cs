@@ -225,5 +225,52 @@ namespace C44_G01_C_ADV02
             Console.WriteLine();
         }
         #endregion
+        #region Problem 9: Find intersection of two arrays with duplicates
+        static void Solution9()
+        {
+            Console.WriteLine("Problem 9: Find intersection of two arrays with duplicates");
+
+            // Sample input
+            int[] arr1 = { 1, 2, 3, 4, 4 };
+            int[] arr2 = { 10, 4, 4 };
+
+            Dictionary<int, int> freq1 = GetFrequencyMap(arr1);
+            Dictionary<int, int> freq2 = GetFrequencyMap(arr2);
+
+            List<int> intersection = new List<int>();
+
+            foreach (var pair in freq1)
+            {
+                if (freq2.ContainsKey(pair.Key))
+                {
+                    int minCount = Math.Min(pair.Value, freq2[pair.Key]);
+                    for (int i = 0; i < minCount; i++)
+                    {
+                        intersection.Add(pair.Key);
+                    }
+                }
+            }
+
+            Console.WriteLine("Intersection: [" + string.Join(", ", intersection) + "]");
+            Console.WriteLine();
+        }
+
+        static Dictionary<int, int> GetFrequencyMap(int[] arr)
+        {
+            Dictionary<int, int> freq = new Dictionary<int, int>();
+            foreach (int num in arr)
+            {
+                if (freq.ContainsKey(num))
+                {
+                    freq[num]++;
+                }
+                else
+                {
+                    freq[num] = 1;
+                }
+            }
+            return freq;
+        }
+        #endregion
     }
 }
