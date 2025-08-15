@@ -81,5 +81,46 @@
             Console.WriteLine();
         }
         #endregion
+        #region Problem 4: Check balanced parentheses
+        static void Solution4()
+        {
+            Console.WriteLine("Problem 4: Check balanced parentheses");
+
+            // Sample input
+            string input = "[()]{}";
+            bool isBalanced = true;
+            Stack<char> stack = new Stack<char>();
+
+            foreach (char c in input)
+            {
+                if (c == '(' || c == '[' || c == '{')
+                {
+                    stack.Push(c);
+                }
+                else
+                {
+                    if (stack.Count == 0)
+                    {
+                        isBalanced = false;
+                        break;
+                    }
+
+                    char top = stack.Pop();
+                    if ((c == ')' && top != '(') ||
+                        (c == ']' && top != '[') ||
+                        (c == '}' && top != '{'))
+                    {
+                        isBalanced = false;
+                        break;
+                    }
+                }
+            }
+
+            if (stack.Count > 0) isBalanced = false;
+
+            Console.WriteLine(isBalanced ? "Balanced" : "Not Balanced");
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
