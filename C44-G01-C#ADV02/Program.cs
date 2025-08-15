@@ -55,5 +55,31 @@
             Console.WriteLine();
         }
         #endregion
+        #region Problem 3: Reverse queue using stack
+        static void Solution3()
+        {
+            Console.WriteLine("Problem 3: Reverse queue using stack");
+
+            // Sample input
+            Queue<int> queue = new Queue<int>();
+            for (int i = 1; i <= 5; i++) queue.Enqueue(i);
+
+            Console.WriteLine("Original queue: " + string.Join(", ", queue));
+
+            Stack<int> stack = new Stack<int>();
+            while (queue.Count > 0)
+            {
+                stack.Push(queue.Dequeue());
+            }
+
+            while (stack.Count > 0)
+            {
+                queue.Enqueue(stack.Pop());
+            }
+
+            Console.WriteLine("Reversed queue: " + string.Join(", ", queue));
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
