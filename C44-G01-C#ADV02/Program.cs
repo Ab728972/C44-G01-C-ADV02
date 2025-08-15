@@ -122,5 +122,21 @@
             Console.WriteLine();
         }
         #endregion
+        #region Problem 5: Remove duplicates from array
+        static void Solution5()
+        {
+            Console.WriteLine("Problem 5: Remove duplicates from array");
+
+            // Sample input
+            int[] arr = { 1, 2, 2, 3, 4, 4, 5 };
+
+            // Using LINQ
+            int[] distinctArr = arr.Distinct().ToArray();
+
+            Console.WriteLine("Original array: " + string.Join(", ", arr));
+            Console.WriteLine("Array without duplicates: " + string.Join(", ", distinctArr));
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
