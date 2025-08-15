@@ -162,5 +162,23 @@ namespace C44_G01_C_ADV02
             Console.WriteLine();
         }
         #endregion
+        #region Problem 7: Generic queue with different data types
+        static void Solution7()
+        {
+            Console.WriteLine("Problem 7: Generic queue with different data types");
+
+            Queue<object> queue = new Queue<object>();
+            queue.Enqueue(1);
+            queue.Enqueue("Apple");
+            queue.Enqueue(5.28);
+
+            Console.WriteLine("Queue contents:");
+            foreach (var item in queue)
+            {
+                Console.WriteLine(item + " (" + item.GetType() + ")");
+            }
+            Console.WriteLine();
+        }
+        #endregion
     }
 }
